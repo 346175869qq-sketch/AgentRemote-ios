@@ -1,0 +1,40 @@
+name: AgentRemote
+options:
+  bundleIdPrefix: com.agentremote
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+targets:
+  AgentRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: AgentRemote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.agentremote.app
+        PRODUCT_NAME: AgentRemote
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+    info:
+      path: AgentRemote/Info.plist
+      properties:
+        CFBundleDisplayName: AgentRemote
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: 需要访问同一局域网内的桌面桥接服务（DSH 界面、任务状态、图片上传）。
+schemes:
+  AgentRemote:
+    build:
+      targets:
+        AgentRemote: all
+    run:
+      config: Debug
+    archive:
+      config: Release
